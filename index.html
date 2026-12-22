@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ew4VgRtm2ICHMB5L3qTSve1uD1YQRO6xzHCI8FTAE2U='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MamT6Yf1bY8sutXU0+pCtK+jMfnOzrkvODmuhhSNCFQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%232f5d50%27/%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2716%27%20cy=%2712%27%20r=%277%27/%3E%3Ccircle%20cx=%2710.5%27%20cy=%2715%27%20r=%275%27/%3E%3Ccircle%20cx=%2721.5%27%20cy=%2715%27%20r=%275%27/%3E%3Crect%20x=%2714.6%27%20y=%2716%27%20width=%272.8%27%20height=%2710%27%20rx=%271%27/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -311,18 +311,20 @@ header.top .wrap{position:relative}
 @media (prefers-reduced-motion:no-preference){.shit{transition:outline-color .6s,background .6s}}
 @media print{.srchb,#srchp{display:none!important}}
 /* ---- versión inicial / completa ---- */
-.modeb{order:3;display:inline-flex;align-items:center;gap:6px;min-width:44px;height:44px;padding:0 10px;margin-right:-12px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:14px;cursor:pointer;justify-content:center}
-.modeb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.modeb .sr,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.modeb .modet{display:none}
-@media (min-width:390px) and (max-width:699px),(min-width:1024px){.modeb .modet{display:inline}.modeb .sr{display:none}}
-@media (max-width:699px){.modeb .modet{font-size:13px}.modeb .mlong{display:none}}
-@media (min-width:700px){.modeb .mshort{display:none}}
-@media (max-width:699px){.modeb{order:1;margin:0 0 0 8px}.modeb + .a11y{margin-left:8px}}
-#toast{position:fixed;left:50%;top:calc(var(--hdr,96px) + 10px);transform:translateX(-50%);z-index:40;max-width:min(520px,calc(100vw - 32px));background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:.95rem;padding:10px 16px;border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.2)}
-.modebtn{margin-top:2px}
-.modebox{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px;margin:20px 0 4px;max-width:900px}
-.modebox p{margin:.3rem 0 0;max-width:62ch;font-size:.98rem}
+.msw{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 0 18px;padding:12px 14px 12px 16px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--accent);border-radius:12px;cursor:pointer;box-shadow:0 1px 0 rgb(0 0 0/.04)}
+.msw:hover{background:var(--soft)}
+.msw .mtx{flex:1 1 auto;display:grid;gap:2px}
+.msw .mtx b{font-family:var(--ui);font-size:1.05rem;font-weight:600}
+.msw .mtx span{font-size:.92rem;color:var(--muted);line-height:1.35}
+.msw .mst{flex:none;display:flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:600;font-size:.9rem}
+.msw .trk{position:relative;width:54px;height:32px;border-radius:16px;background:var(--rule);transition:background .15s}
+.msw .trk::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
+.msw[aria-checked="true"]{background:var(--accent);color:var(--paper)}
+.msw[aria-checked="true"] .mtx span{color:var(--paper);opacity:.9}
+.msw[aria-checked="true"] .trk{background:rgb(255 255 255/.35)}
+.msw[aria-checked="true"] .trk::after{transform:translateX(22px)}
+@media (prefers-reduced-motion:reduce){.msw .trk,.msw .trk::after{transition:none}}
+.classnav + .msw{margin-top:4px}
 .ini .sub{font-size:1.1rem;color:var(--muted);margin:0;max-width:60ch}
 .ini .idea p{font-size:1.15rem;line-height:1.5;margin:.2rem 0 0}
 .iload{font-family:var(--ui);font-size:.9rem;color:var(--muted);margin:10px 0 0}
@@ -331,7 +333,7 @@ header.top .wrap{position:relative}
 .ini .wk p{margin:.4rem 0 .9rem}
 .deep{background:var(--paper);border:1px dashed var(--rule);border-radius:10px;padding:16px 18px;margin-top:28px;max-width:76ch}
 .deep p{margin:.3rem 0 .8rem}
-@media print{.modeb,#toast,.modebox,.deep,.iload{display:none!important}}
+@media print{.msw,#toast,.deep,.iload{display:none!important}}
 </style>
 </head>
 <body>
@@ -352,7 +354,6 @@ header.top .wrap{position:relative}
     <p id="srchst" class="hint" aria-live="polite">Escribe al menos tres letras. No importan las tildes ni los pequeños errores.</p>
     <ol id="srchr" aria-label="Resultados"></ol>
   </div>
-  <button type="button" class="modeb" aria-pressed="false" title="Modo inicial: lo esencial de cada clase, en lenguaje sencillo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 21v-8.5M12 12.5C12 8.4 9.3 6 5 6c0 4.1 2.7 6.5 7 6.5zM12 14.5c0-3.6 2.4-5.8 6.5-5.8 0 3.6-2.4 5.8-6.5 5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="modet"><span class="mlong">Modo inicial</span><span class="mshort">Inicial</span></span><span class="sr">Modo inicial: lo esencial de cada clase</span></button>
   <button type="button" class="a11y" aria-expanded="false" aria-controls="a11yp" aria-label="Accesibilidad: tamaño de letra y lectura en voz alta" title="Accesibilidad">Aa</button>
   <div id="a11yp" role="dialog" aria-label="Accesibilidad" hidden>
     <span class="eyebrow">Tamaño de letra</span>
@@ -406,20 +407,18 @@ const quizOf = n => { const c=D.clases[n]; return isIni(n) ? c.ini.quiz.map(x=>t
 const qKey = n => (isIni(n)?'qi':'q')+n;
 function iniLoad(n){ const c=D.clases[n]; if(!c||!c.ini) return null; const t=c.ini.leer?c.textos[c.ini.leer.t]:null, v=c.videos[c.ini.video];
   return {paginas: t ? +((t.d.match(/≈\s*(\d+)\s*pp/)||[])[1]||0) : 0, video: v ? +v.d||0 : 0, preguntas: c.ini.quiz.length}; }
-const modeBtn = () => MODE==='inicial'
-  ? `<button type="button" class="btn modebtn" data-mode="completa">Volver a la versión completa</button>`
-  : `<button type="button" class="btn primary modebtn" data-mode="inicial">Activar el modo inicial</button>`;
 let toastT=0;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true},4000); }
-function syncModeB(){ const b=$('.modeb'); if(b) b.setAttribute('aria-pressed', MODE==='inicial'); }
+/* interruptor visible del modo inicial: arriba del programa y de cada clase */
+const modeSwitch = () => { const on = MODE==='inicial';
+  return `<button type="button" class="msw" role="switch" aria-checked="${on}" data-mode="${on?'completa':'inicial'}"><span class="mtx"><b>Modo inicial</b><span>${on?'Activado: ves lo esencial de cada clase, en lenguaje sencillo.':'¿Es tu primer acercamiento a estos temas? Actívalo para ver lo esencial de cada clase, en lenguaje sencillo.'}</span></span><span class="mst" aria-hidden="true">${on?'Sí':'No'}<span class="trk"></span></span></button>`; };
 function setMode(m, from){
   m = m==='inicial' ? 'inicial' : 'completa'; if(m===MODE) return;
   const top = from && from.closest('.deep'), wasProg = from && from.closest('#v-programa');
   MODE = m; store.set('modo', m); SIX = null; if(typeof ttsStop==='function') ttsStop();
-  syncModeB(); renderPrograma(); renderClase(curClase);
+  renderPrograma(); renderClase(curClase);
   if(top) window.scrollTo({top:0});
-  if(wasProg){ const b=$('#v-programa .modebtn'); if(b) b.focus({preventScroll:true}); }
-  else if(from && !from.closest('.modeb')){ const b=$('.modeb'); if(b) b.focus({preventScroll:true}); }
+  if(from && from.classList.contains('msw')){ const b=(wasProg?$('#v-programa .msw'):$('#v-clases .msw')); if(b) b.focus({preventScroll:true}); }
   toast(m==='inicial' ? 'Modo inicial activado: cada clase muestra lo esencial, en lenguaje sencillo.' : 'Versión completa: cada clase muestra todo el material.');
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode, b); });
@@ -434,8 +433,9 @@ function renderPrograma(){
   const avgP = Math.round(totP/15), maxP = Math.max(...m.clases.map(c=>c.paginas)), minP = Math.min(...m.clases.map(c=>c.paginas));
   let h = `<div class="eyebrow">Seminario de 15 sesiones</div>
   <h1>La formación de discípulos</h1>
+  ${modeSwitch()}
   ${INI?`<p class="lede">Quince clases en cinco bloques. Las primeras explican de dónde viene esta enseñanza y cómo vemos a Dios y a la persona. Las siguientes recorren tres pasos: ver la vida que Dios ofrece (Visión), decidir vivirla (Intención) y practicar lo que nos ayuda (Medios).</p>`:`<p class="lede">Cinco bloques de tres clases. Los dos primeros ubican esta enseñanza en la historia y en su marco filosófico y teológico. Los tres siguientes recorren el VIM con el mismo peso: tres clases de Visión, tres de Intención y tres de Medios. Cada clase tiene guía de estudio, mapa con el punto donde está el estudiante, textos con edición y página, videos y una prueba de 20 preguntas.</p>`}
-  <div class="modebox"><div><b>${INI?'Estás en el modo inicial':'¿Es tu primer acercamiento a estos temas?'}</b><p>${INI?'Cada clase muestra lo esencial en lenguaje sencillo, una cita, una práctica para la semana y 6 preguntas de repaso. Para ver todo el material (guía completa, textos, mapa y prueba de 20 preguntas), vuelve a la versión completa.':'Activa el <b>modo inicial</b>: las mismas 15 clases, con lo esencial en lenguaje sencillo, una práctica para la semana y 6 preguntas de repaso. Puedes activarlo o quitarlo cuando quieras con el botón de la hoja, arriba.'}</p></div>${modeBtn()}</div>
+  
   <button class="btn primary cta" data-go="1">Empezar por la clase 1${INI?' (versión inicial)':''} →</button>
   <div class="blocks">`;
   for(const b of m.bloques){
@@ -546,7 +546,7 @@ function renderClase(n){
   curClase = n; store.set('clase', n); const meta = D.meta.clases[n-1], b = blockOf(n), c = D.clases[n];
   const nav = classNav(n);
   if(isIni(n)){ renderIni(n); return; }
-  let h = nav + `<article style="--c:${COLOR(b.tipo)}"><div class="chead"><div><span class="chip t-${b.tipo}">Bloque ${b.id} · ${TIPO[b.tipo]}</span> <span class="eyebrow">Clase ${n} de 15 · ${meta.paginas} pp · ${fmtMin(meta.video)} de video</span></div>
+  let h = nav + modeSwitch() + `<article style="--c:${COLOR(b.tipo)}"><div class="chead"><div><span class="chip t-${b.tipo}">Bloque ${b.id} · ${TIPO[b.tipo]}</span> <span class="eyebrow">Clase ${n} de 15 · ${meta.paginas} pp · ${fmtMin(meta.video)} de video</span></div>
   <h1>${esc(meta.conceptual)}</h1></div>`;
   const MAP = `<details class="mapwrap"${innerWidth>=900?' open':''}><summary>Mapa: dónde estás</summary><div class="youare">Anillo punteado: conceptos nuevos de esta clase. Color pleno: ya vistos. Pálido: lo que viene.</div>${legend()}<div class="graph scroll">${graphSVG({clase:n})}</div><div class="nodeinfo" aria-live="polite">Toca un concepto del mapa.</div></details>`;
   if(!c){ h += MAP; h += `<div class="empty" style="margin-top:20px">Los materiales completos de esta clase se están redactando y aparecerán en esta misma página.</div></article>`; $('#v-clases').innerHTML=h; wireClase(); return; }
@@ -594,7 +594,7 @@ function renderIni(n){
   const words = I.guia.filter(([k])=>k!=='h'&&k!=='f').reduce((a,[,t])=>a+String(t).split(/\s+/).length,0) + String(I.idea).split(/\s+/).length;
   const xw = I.cita && c.extractos[I.cita.x] ? (c.extractos[I.cita.x].t+' '+(I.cita.nota||'')).split(/\s+/).length : 0;
   const rmin = Math.max(2, Math.round((words+xw)/130));
-  let h = classNav(n) + `<article class="ini" style="--c:${COLOR(b.tipo)}"><div class="chead"><div><span class="chip t-${b.tipo}">Bloque ${b.id} · ${TIPO[b.tipo]}</span> <span class="eyebrow">Clase ${n} de 15 · Versión inicial</span></div>
+  let h = classNav(n) + modeSwitch() + `<article class="ini" style="--c:${COLOR(b.tipo)}"><div class="chead"><div><span class="chip t-${b.tipo}">Bloque ${b.id} · ${TIPO[b.tipo]}</span> <span class="eyebrow">Clase ${n} de 15 · Versión inicial</span></div>
   <h1>${esc(meta.titulo)}</h1><p class="sub">${esc(I.sub)}</p></div>`;
   h += `<div class="obj idea"><span class="eyebrow">La idea en una frase</span><p>${gl(I.idea,U)}</p></div>`;
   h += `<p class="iload">Esta semana: leer lo esencial (unos ${rmin} minutos)${L.video?` · un video de ${fmtMin(L.video)}`:''} · una práctica · ${L.preguntas} preguntas de repaso.</p>`;
@@ -615,7 +615,7 @@ function renderIni(n){
   h += `<h2 id="s-prueba">Repaso · ${I.quiz.length} preguntas</h2><p class="read" style="color:var(--muted)">Elige una opción y pulsa «Comprobar». Verás la respuesta correcta y una explicación breve.</p><div class="quizwrap"><div class="quiz">`;
   h += qCards(n, quizOf(n), 'iq');
   h += `</div><div class="score"><span id="sc"></span><button class="btn quiet" id="reset">Reiniciar repaso</button></div></div>`;
-  h += `<div class="deep"><b>¿Quieres profundizar?</b><p>La versión completa de esta clase trae la guía de estudio entera, más citas y textos, el mapa de conceptos y una prueba de 20 preguntas.</p><button type="button" class="btn" data-mode="completa">Ver la versión completa</button><p class="youare" style="margin-top:8px">El modo inicial se puede volver a activar con el botón de la hoja, arriba.</p></div>`;
+  h += `<div class="deep"><b>¿Quieres profundizar?</b><p>La versión completa de esta clase trae la guía de estudio entera, más citas y textos, el mapa de conceptos y una prueba de 20 preguntas.</p><button type="button" class="btn" data-mode="completa">Ver la versión completa</button><p class="youare" style="margin-top:8px">Puedes volver al modo inicial con el interruptor de arriba.</p></div>`;
   h += `<div class="printrow"><button type="button" class="btn" id="printc">Imprimir esta clase</button><span>Lo esencial, la cita, la práctica y el repaso, sin menús.</span></div>`;
   h += `<nav class="pager" aria-label="Otras clases">${n>1?`<button class="btn" data-c="${n-1}">← Clase ${n-1}: ${esc(D.meta.clases[n-2].titulo)}</button>`:'<span></span>'}${n<15?`<button class="btn primary" data-c="${n+1}">Clase ${n+1}: ${esc(D.meta.clases[n].titulo)} →</button>`:''}</nav></article>`;
   $('#v-clases').innerHTML = h; wireClase();
@@ -854,7 +854,7 @@ function srchRender(){
   if(fold(qs).replace(/ /g,'').length<3){ srchS.textContent=SHINT; return; }
   const {res, alt, all, words}=sRun(qs);
   if(!words.length){ srchS.textContent='Prueba con una palabra más concreta.'; return; }
-  if(!res.length){ srchS.textContent='No encontré nada para «'+qs+'». '+(MODE==='inicial'?'En el modo inicial solo se busca en lo esencial de cada clase. Para buscar en todo el material, quita el modo inicial con el botón de la hoja.':'Prueba con otra palabra o con menos palabras.'); return; }
+  if(!res.length){ srchS.textContent='No encontré nada para «'+qs+'». '+(MODE==='inicial'?'En el modo inicial solo se busca en lo esencial de cada clase. Para buscar en todo el material, desactiva el modo inicial (interruptor arriba de la clase).':'Prueba con otra palabra o con menos palabras.'); return; }
   srchS.textContent=(res.length===40?'Los 40 resultados más cercanos':res.length+(res.length===1?' resultado':' resultados'))+(alt.length?' · también busqué: '+alt.join(', '):'')+(all?'':' · ninguno tiene todas las palabras; muestro los más cercanos')+'.';
   let h='';
   for(const {r,marks} of res){ const body=r.text||r.title;
@@ -887,8 +887,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && !srchP.hidden){ srchOpen(false); srchB.focus(); return; }
   if(e.key==='/' && srchP.hidden && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,textarea,select,[contenteditable]')){ e.preventDefault(); srchOpen(true); } });
 
-$('.modeb').onclick = e=>{ e.stopPropagation(); setMode(MODE==='inicial'?'completa':'inicial', e.currentTarget); };
-syncModeB();
 $('.home').onclick = e=>{ e.preventDefault(); show('programa'); window.scrollTo({top:0}); };
 renderPrograma(); renderMapa(); renderClase(okClase(store.get('clase'))); renderFuentes();
 document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ renderClase(+g.dataset.go); show('clases'); window.scrollTo({top:0}); } });
